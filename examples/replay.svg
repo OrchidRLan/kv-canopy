@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 540" width="1040" height="540" role="img" aria-labelledby="title">
+<title id="title">Peak KV memory, private 53.44 versus shared 37.50 MiB</title>
+<rect width="1040" height="540" rx="16" fill="#101c27"/>
+<g font-family="ui-monospace, monospace" font-size="15" fill="#f1f2ee">
+<text x="56" y="48" letter-spacing="2">KV CANOPY   /   CACHE REPLAY</text>
+<text x="980" y="48" text-anchor="end" fill="#b2bfcb">24 layers · 2 KV heads · 16 tokens / page</text>
+<g transform="translate(56 96)" fill="#ff996f">
+<text letter-spacing="1.5">PRIVATE PEAK</text>
+<text y="48" font-size="36" font-weight="bold">53.44 <tspan font-size="18">MiB</tspan></text></g>
+<g transform="translate(375 96)" fill="#71e7bf">
+<text letter-spacing="1.5">SHARED PEAK</text>
+<text y="48" font-size="36" font-weight="bold">37.50 <tspan font-size="18">MiB</tspan></text></g>
+<g transform="translate(694 96)" fill="#fff9d6">
+<text letter-spacing="1.5">KV BUDGET</text>
+<text y="48" font-size="36" font-weight="bold">48.00 <tspan font-size="18">MiB</tspan></text></g>
+<path stroke="#2b3c48" d="M72 187V425"/><text x="72" y="456" text-anchor="middle" fill="#b2bfcb">+0</text>
+<path stroke="#2b3c48" d="M250.8 187V425"/><text x="250.8" y="456" text-anchor="middle" fill="#b2bfcb">+324</text>
+<path stroke="#2b3c48" d="M429.6 187V425"/><text x="429.6" y="456" text-anchor="middle" fill="#b2bfcb">+648</text>
+<path stroke="#2b3c48" d="M608.4 187V425"/><text x="608.4" y="456" text-anchor="middle" fill="#b2bfcb">+972</text>
+<path stroke="#2b3c48" d="M787.2 187V425"/><text x="787.2" y="456" text-anchor="middle" fill="#b2bfcb">+1296</text>
+<path stroke="#2b3c48" d="M966 187V425"/><text x="966" y="456" text-anchor="middle" fill="#b2bfcb">+1620</text>
+<path d="M72 425H72V384H94V341H149V337H193V290H287V284H309V233H387V224H431V217H480V266H519V262H541V318H602V253H629V251H696V244H778V299H861V354H966V425V425Z" fill="#ff996f" opacity=".10"/><path d="M72 425H72V384H94V341H149V337H193V290H287V284H309V233H387V224H431V217H480V266H519V262H541V318H602V253H629V251H696V244H778V299H861V354H966V425" stroke="#ff996f" fill="none" stroke-width="3" stroke-linejoin="round"/>
+<path d="M72 425H72V384H94V376H149V372H193V360H287V354H309V303H387V294H431V287H480V301H519V297H541V318H602V289H629V286H696V279H778V299H861V354H966V425V425Z" fill="#71e7bf" opacity=".10"/><path d="M72 425H72V384H94V376H149V372H193V360H287V354H309V303H387V294H431V287H480V301H519V297H541V318H602V289H629V286H696V279H778V299H861V354H966V425" stroke="#71e7bf" fill="none" stroke-width="3" stroke-linejoin="round"/>
+<path d="M72 238H966" stroke="#fff9d6" stroke-width="2" stroke-dasharray="6 5"/>
+<path stroke="#70828e" d="M72 425H966"/>
+<text x="56" y="506" fill="#b2bfcb">Elapsed ms · over budget</text>
+<text x="320" y="506" fill="#ff996f">private 310 ms</text>
+<text x="530" y="506" fill="#71e7bf">shared 0 ms</text>
+<text x="980" y="506" text-anchor="end" fill="#fff9d6">256 pages fit</text>
+</g></svg>

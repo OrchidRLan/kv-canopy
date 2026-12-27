@@ -1,0 +1,19 @@
+[
+  {"at":0,    "op":"open",   "id":"a", "tokens":896, "prefix":"manual-v1", "prefixTokens":768},
+  {"at":40,   "op":"open",   "id":"b", "tokens":943, "prefix":"manual-v1", "prefixTokens":768},
+  {"at":140,  "op":"append", "id":"a", "tokens":92},
+  {"at":220,  "op":"open",   "id":"c", "tokens":1010, "prefix":"manual-v1", "prefixTokens":768},
+  {"at":390,  "op":"append", "id":"b", "tokens":116},
+  {"at":430,  "op":"open",   "id":"d", "tokens":1120},
+  {"at":570,  "op":"append", "id":"c", "tokens":217},
+  {"at":650,  "op":"append", "id":"a", "tokens":141},
+  {"at":740,  "op":"close",  "id":"b"},
+  {"at":810,  "op":"append", "id":"d", "tokens":96},
+  {"at":850,  "op":"close",  "id":"c"},
+  {"at":960,  "op":"open",   "id":"e", "tokens":1393, "prefix":"manual-v1", "prefixTokens":768},
+  {"at":1010, "op":"append", "id":"a", "tokens":64},
+  {"at":1130, "op":"append", "id":"e", "tokens":150},
+  {"at":1280, "op":"close",  "id":"a"},
+  {"at":1430, "op":"close",  "id":"d"},
+  {"at":1620, "op":"close",  "id":"e"}
+]
