@@ -51,6 +51,17 @@ test('invalid traces, inconsistent prefixes and context overflow', () => {
     assert.throws(() => simulate(events));
 });
 
+test('open trace uses a declared observation horizon without adding events', () => {
+  const opts={budgetMiB:0.1,untilMs:501};
+  const r=simulate([open('a')],opts);
+  assert.equal(r.timeline.length,1);
+  assert.equal(r.policies.private.overMs,500);
+  assert.equal(r.policies.shared.pageMs,1500);
+  assert.equal(r.observation.openAtEnd,1);
+  assert.match(require('./chart').chart(r),/H966V425/);
+  assert.throws(()=>simulate([open('a')],{untilMs:0}));
+});
+
 test('reference replay and redaction', () => {
   const r = simulate(trace,{budgetMiB:48});
   assert.equal(r.policies.private.overMs,310);

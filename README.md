@@ -25,7 +25,7 @@ The example uses the [published Qwen2.5-0.5B geometry](https://huggingface.co/Qw
 
 ## Bring a trace
 
-Pass a local decoder config as the first argument and a JSON array as the second. `at` is nondecreasing integer milliseconds. Events with equal timestamps execute in file order. A spike at the same instant can still fail the check. Time integrals stop at the last event, even when requests remain open.
+Pass a local decoder config as the first argument and a JSON array as the second. `at` is nondecreasing integer milliseconds. Events with equal timestamps execute in file order. A spike at the same instant can still fail the check. Time integrals stop at the last event by default. If requests remain open, the CLI warns on stderr. For a known observation end, pass `--until-ms 2000` to hold the last allocation until timestamp 2,000 ms. This extends the chart and durations without inventing a close. Do not extrapolate beyond the actual observation window.
 
 ```json
 [

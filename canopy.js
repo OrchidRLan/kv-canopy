@@ -29,7 +29,7 @@ function geometry(c, block = 16, bytes = 2) {
     context: count(c.max_position_embeddings, 'context length')};
 }
 
-function replay(config, events, {block = 16, bytes = 2, budgetMiB = 1024} = {}) {
+function replay(config, events, {block = 16, bytes = 2, budgetMiB = 1024, untilMs} = {}) {
   const model = geometry(config, block, bytes);
   check(typeof budgetMiB === 'number', 'Invalid budget');
   const budgetBytes = count(Math.floor(budgetMiB * MiB), 'budget bytes');
@@ -106,6 +106,13 @@ function replay(config, events, {block = 16, bytes = 2, budgetMiB = 1024} = {}) 
       throw new Error(`Event ${pos}: ${err.message}`);
     }
   }
-  return {model, budgetBytes, capacity, policies, timeline};
+  const end = untilMs === undefined ? prev.at : count(untilMs, 'observation end', prev.at);
+  const tail = end - prev.at;
+  for (const [mode, s] of Object.entries(policies)) {
+    if (prev[mode] > capacity) s.overMs += tail;
+    s.pageMs = count(s.pageMs + tail * prev[mode], 'page-ms', 0);
+  }
+  const observation = {end, openAtEnd: prev.live, explicitEnd: untilMs !== undefined};
+  return {model, budgetBytes, capacity, policies, observation, timeline};
 }
 module.exports = {geometry, replay, MiB};

@@ -3,7 +3,7 @@
 const {readFileSync} = require('node:fs');
 const {replay} = require('./canopy');
 const {chart, mib} = require('./chart');
-const usage = 'node cli.js CONFIG.json EVENTS.json [--block 16] [--bytes 2] [--budget-mib 1024] [--policy shared|private] [--json|--svg]';
+const usage = 'node cli.js CONFIG.json EVENTS.json [--block 16] [--bytes 2] [--budget-mib 1024] [--until-ms TIME] [--policy shared|private] [--json|--svg]';
 
 function read(path) {
   const raw = readFileSync(path, 'utf8');
@@ -16,7 +16,7 @@ function run(args) {
   if (!trace) throw new Error(usage);
   let policy = 'shared', format = '';
   const opts = {};
-  const numeric = {'--block':'block', '--bytes':'bytes', '--budget-mib':'budgetMiB'};
+  const numeric = {'--block':'block', '--bytes':'bytes', '--budget-mib':'budgetMiB','--until-ms':'untilMs'};
   while (flags.length) {
     const flag = flags.shift();
     if (flag === '--policy') policy = flags.shift();
@@ -26,6 +26,9 @@ function run(args) {
   }
   if (!['private','shared'].includes(policy)) throw new Error(usage);
   const result = replay(read(config), read(trace), opts);
+  if (result.observation.openAtEnd && !result.observation.explicitEnd) {
+    console.error('Open requests remain. Time totals end at the last event. Use --until-ms to include an observed tail.');
+  }
   if (format === '--json') console.log(JSON.stringify(result, null, 2));
   else if (format === '--svg') console.log(chart(result));
   else {

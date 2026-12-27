@@ -2,9 +2,9 @@
 const {MiB} = require('./canopy');
 const mib = n => (n / MiB).toFixed(2);
 
-function chart({model, capacity, timeline, policies, budgetBytes}) {
+function chart({model, capacity, timeline, policies, budgetBytes, observation}) {
   const start = timeline[0].at;
-  const span = timeline.at(-1).at - start;
+  const span = observation.end - start;
   const peak = Math.max(capacity, policies.private.peakPages);
   const x = t => 72 + Math.round(894 * (t - start) / (span || 1));
   const y = n => 425 - Math.round(208 * n / peak);
@@ -28,7 +28,7 @@ function chart({model, capacity, timeline, policies, budgetBytes}) {
     out.push(`<path stroke="#2b3c48" d="M${px} 187V425"/><text x="${px}" y="456" text-anchor="middle" fill="${fog}">+${Math.round(span*i/5)}</text>`);
   }
   for (const [mode, color] of [['private',peach], ['shared',jade]]) {
-    const d = timeline.reduce((s,e) => s + `H${x(e.at)}V${y(e[mode])}`, 'M72 425');
+    const d = timeline.reduce((s,e) => s + `H${x(e.at)}V${y(e[mode])}`, 'M72 425') + (observation.end > timeline.at(-1).at ? 'H966' : '');
     out.push(`<path d="${d}V425Z" fill="${color}" opacity=".10"/><path d="${d}" stroke="${color}" fill="none" stroke-width="3" stroke-linejoin="round"/>`);
   }
   out.push(`<path d="M72 ${y(capacity)}H966" stroke="#fff9d6" stroke-width="2" stroke-dasharray="6 5"/>
